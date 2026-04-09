@@ -1,0 +1,22 @@
+<header class="ss-header">
+  <div class="ss-header__inner page-width">
+    <a class="ss-logo" href="/">so.shell</a>
+    <nav class="ss-nav">
+      <a href="/collections/rings">Rings</a>
+      <a href="/collections/earrings">Earrings</a>
+      <a href="/collections/pendants">Pendants</a>
+      <a href="/collections/chains">Chains</a>
+      <span class="ss-nav__divider"></span>
+      <a href="/pages/our-story">Our Story</a>
+      <a href="/pages/our-ethos">Our Ethos</a>
+    </nav>
+    <a class="ss-cart" href="/cart">Cart{% if cart.item_count > 0 %} ({{ cart.item_count }}){% endif %}</a>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Site header",
+  "settings": []
+}
+{% endschema %}

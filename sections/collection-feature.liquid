@@ -1,0 +1,52 @@
+{% assign featured_collection = collections[section.settings.collection_handle] %}
+<section class="ss-collection ss-collection--{{ section.settings.style }}">
+  <div class="ss-collection__intro page-width">
+    <h2>{{ section.settings.title }}</h2>
+    <a href="{{ section.settings.button_link }}" class="ss-button ss-button--light">{{ section.settings.button_label }}</a>
+  </div>
+
+  <div class="ss-grid page-width">
+    {% if featured_collection != blank %}
+      {% for product in featured_collection.products limit: 4 %}
+        <article class="ss-card">
+          <a href="{{ product.url }}">
+            <div class="ss-card__image-wrap">
+              {% if product.featured_image %}
+                {{ product.featured_image | image_url: width: 900 | image_tag: class: 'ss-card__image', loading: 'lazy', alt: product.title }}
+              {% else %}
+                <div class="ss-card__image ss-card__image--placeholder"></div>
+              {% endif %}
+            </div>
+            <div class="ss-card__meta">
+              <h3>{{ product.title }}</h3>
+              <p>Starting from {{ product.price | money }}</p>
+            </div>
+          </a>
+        </article>
+      {% endfor %}
+    {% else %}
+      {% for i in (1..4) %}
+        <article class="ss-card ss-card--placeholder">
+          <div class="ss-card__image ss-card__image--placeholder"></div>
+          <div class="ss-card__meta">
+            <h3>Product {{ i }}</h3>
+            <p>Assign the {{ section.settings.collection_handle }} collection in Shopify.</p>
+          </div>
+        </article>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection feature",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Collection" },
+    { "type": "text", "id": "collection_handle", "label": "Collection handle", "default": "rings" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "View all" },
+    { "type": "text", "id": "style", "label": "Style key", "default": "rings" }
+  ]
+}
+{% endschema %}

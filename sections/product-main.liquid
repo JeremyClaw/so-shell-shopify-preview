@@ -1,0 +1,90 @@
+<section class="ss-product page-width">
+  <div class="ss-product__gallery">
+    <div class="ss-product__main-image">
+      {% if product.featured_image %}
+        {{ product.featured_image | image_url: width: 1600 | image_tag: class: 'ss-product__image', loading: 'eager', alt: product.title }}
+      {% else %}
+        {{ 'sentinel-main.jpg' | asset_url | image_tag: class: 'ss-product__image', alt: 'Sentinel ring' }}
+      {% endif %}
+    </div>
+    <div class="ss-product__thumbs">
+      {% if product.images.size > 1 %}
+        {% for image in product.images limit: 4 %}
+          {{ image | image_url: width: 300 | image_tag: class: 'ss-product__thumb', loading: 'lazy', alt: product.title }}
+        {% endfor %}
+      {% else %}
+        {{ 'sentinel-main.jpg' | asset_url | image_tag: class: 'ss-product__thumb', alt: 'Sentinel ring' }}
+        {{ 'sentinel-alt-1.webp' | asset_url | image_tag: class: 'ss-product__thumb', alt: 'Sentinel ring detail' }}
+        {{ 'sentinel-alt-2.webp' | asset_url | image_tag: class: 'ss-product__thumb', alt: 'Sentinel ring mood' }}
+        {{ 'sentinel-alt-3.webp' | asset_url | image_tag: class: 'ss-product__thumb', alt: 'Sentinel ring lifestyle' }}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="ss-product__info">
+    <p class="ss-eyebrow">Cape Town crafted jewellery</p>
+    <h1>{{ product.title | default: 'sentinel' }}</h1>
+    <div class="ss-product__price">{{ product.price | default: 1245000 | money }}</div>
+    <p class="ss-product__lead">Lion’s Head – the Mother City’s iconic sentinel – cast in gold or silver. Carry the mountain with you.</p>
+
+    <div class="ss-product__trust-points">
+      <div>Made to order</div>
+      <div>Crafted in Cape Town</div>
+      <div>Free shipping over R1800</div>
+    </div>
+
+    {% form 'product', product, class: 'ss-product-form' %}
+      {% unless product.has_only_default_variant %}
+        {% for option in product.options_with_values %}
+          <fieldset class="ss-product__option-group">
+            <legend>{{ option.name }}</legend>
+            <div class="ss-product__pills">
+              {% for value in option.values %}
+                <label class="ss-pill">
+                  <input type="radio" name="options[{{ option.name }}]" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
+                  <span>{{ value }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+        {% endfor %}
+      {% else %}
+        <div class="ss-product__option-group">
+          <legend>Material</legend>
+          <div class="ss-product__pills">
+            <span class="ss-pill is-static"><span>9ct Yellow Gold</span></span>
+            <span class="ss-pill is-static"><span>925 Sterling Silver</span></span>
+          </div>
+        </div>
+        <div class="ss-product__option-group">
+          <legend>Ring size</legend>
+          <div class="ss-product__pills">
+            <span class="ss-pill is-static"><span>H / 4</span></span>
+            <span class="ss-pill is-static"><span>K / 5.5</span></span>
+            <span class="ss-pill is-static"><span>M / 6.5</span></span>
+            <span class="ss-pill is-static"><span>R / 9</span></span>
+          </div>
+          <a href="/pages/ring-size-guide" class="ss-product__helper-link">Need sizing help?</a>
+        </div>
+      {% endunless %}
+
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <button type="submit" class="ss-product__cta" {% unless product.available %}disabled{% endunless %}>
+        {% if product.available %}Add to cart{% else %}Out of stock{% endif %}
+      </button>
+    {% endform %}
+
+    <div class="ss-product__reassurance">
+      <div><strong>Production time</strong><p>Rings take around 10–15 working days as they’re made to your size.</p></div>
+      <div><strong>Packaging</strong><p>Comes with a locally hand-crafted pouch, care card, kraft box and compostable mailer.</p></div>
+      <div><strong>Shipping</strong><p>South Africa: free over R1800, otherwise R100.</p></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product main",
+  "settings": []
+}
+{% endschema %}

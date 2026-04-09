@@ -1,0 +1,19 @@
+<section class="ss-newsletter page-width">
+  <h2>{{ section.settings.title }}</h2>
+  <p>{{ section.settings.body }}</p>
+  {% form 'customer', class: 'ss-newsletter__form' %}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    <input type="email" name="contact[email]" placeholder="Your email address" required>
+    <button type="submit" class="ss-button">Subscribe</button>
+  {% endform %}
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter panel",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "SIGN UP FOR OUR NEWSLETTER" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Get slow updates from our slow studio. Only when they matter. Discounts, new designs, early access to new collections, and stories from the people behind our pieces." }
+  ]
+}
+{% endschema %}

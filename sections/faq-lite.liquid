@@ -1,0 +1,35 @@
+<section class="ss-faq page-width">
+  <div class="ss-why-buy__intro">
+    <p class="ss-eyebrow">BEFORE YOU BUY</p>
+    <h2>{{ section.settings.title }}</h2>
+  </div>
+  <div class="ss-faq__items">
+    <details open>
+      <summary>{{ section.settings.q1 }}</summary>
+      <div><p>{{ section.settings.a1 }}</p></div>
+    </details>
+    <details>
+      <summary>{{ section.settings.q2 }}</summary>
+      <div><p>{{ section.settings.a2 }}</p></div>
+    </details>
+    <details>
+      <summary>{{ section.settings.q3 }}</summary>
+      <div><p>{{ section.settings.a3 }}</p></div>
+    </details>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ lite",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "The useful stuff people check before they commit" },
+    { "type": "text", "id": "q1", "label": "Question 1", "default": "How long does made-to-order take?" },
+    { "type": "textarea", "id": "a1", "label": "Answer 1", "default": "Use your real production lead time here. Keep it plain and calm so customers know what to expect." },
+    { "type": "text", "id": "q2", "label": "Question 2", "default": "What materials do you use?" },
+    { "type": "textarea", "id": "a2", "label": "Answer 2", "default": "Add your real metals, finishes, sourcing notes, and anything relevant to wear or care." },
+    { "type": "text", "id": "q3", "label": "Question 3", "default": "Can I exchange if the fit is wrong?" },
+    { "type": "textarea", "id": "a3", "label": "Answer 3", "default": "Add your actual exchange, resize, and returns policy in human language." }
+  ]
+}
+{% endschema %}

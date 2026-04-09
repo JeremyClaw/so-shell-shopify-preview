@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "announcement": { "type": "announcement-bar", "settings": {} },
+    "header": { "type": "site-header", "settings": {} },
+    "main": { "type": "product-main", "settings": {} },
+    "details": { "type": "product-details-tabs", "settings": {} },
+    "faq_lite": { "type": "faq-lite", "settings": {} },
+    "newsletter": { "type": "newsletter-panel", "settings": {} },
+    "footer": { "type": "site-footer", "settings": {} }
+  },
+  "order": ["announcement", "header", "main", "details", "faq_lite", "newsletter", "footer"]
+}

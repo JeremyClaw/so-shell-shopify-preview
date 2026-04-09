@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "announcement": { "type": "announcement-bar", "settings": {} },
+    "header": { "type": "site-header", "settings": {} },
+    "hero": { "type": "home-hero", "settings": {} },
+    "trust_bar": { "type": "trust-bar", "settings": {} },
+    "rings": { "type": "collection-feature", "settings": { "title": "OUR RINGS", "button_label": "ALL RINGS", "button_link": "/collections/rings", "collection_handle": "rings", "style": "rings" } },
+    "spotlight_one": { "type": "spotlight-banner", "settings": { "eyebrow": "SPOTLIGHT — SENTINEL RING", "title": "THE CITY'S ICON, CLOSE AT HAND", "body": "Lion’s Head – the Mother City’s iconic sentinel – cast in gold or silver. Carry the mountain with you.", "button_label": "BUY", "button_link": "/products/sentinel-ring" } },
+    "story": { "type": "editorial-panel", "settings": { "eyebrow": "OUR STORY", "title": "MADE WHERE TIDE MEETS EARTH", "body": "A slow jewellery studio from Cape Town honouring the raw, real and hand-made. Discover where it began.", "button_label": "READ", "button_link": "/pages/our-story" } },
+    "earrings": { "type": "collection-feature", "settings": { "title": "EARRINGS", "button_label": "ALL EARRINGS", "button_link": "/collections/earrings", "collection_handle": "earrings", "style": "earrings" } },
+    "pendants": { "type": "collection-feature", "settings": { "title": "PENDANTS", "button_label": "ALL PENDANTS", "button_link": "/collections/pendants", "collection_handle": "pendants", "style": "pendants" } },
+    "spotlight_two": { "type": "spotlight-banner", "settings": { "eyebrow": "SPOTLIGHT — LEŌN PENDANT", "title": "Strength, carved in detail", "body": "A hand-hewn talisman made with a local artist. An homage to strength – with nothing to prove.", "button_label": "BUY", "button_link": "/products/leon-pendant" } },
+    "ethos": { "type": "editorial-panel", "settings": { "eyebrow": "OUR ETHOS", "title": "Crafting uniqueness the responsible way", "body": "Crafted with locally sourced materials and made by skilled Cape Town artisans, each piece reflects our commitment to supporting local communities and reducing environmental impact.", "button_label": "READ", "button_link": "/pages/our-ethos" } },
+    "why_buy": { "type": "why-buy", "settings": {} },
+    "chains": { "type": "collection-feature", "settings": { "title": "CHAINS", "button_label": "ALL CHAINS", "button_link": "/collections/chains", "collection_handle": "chains", "style": "chains" } },
+    "faq_lite": { "type": "faq-lite", "settings": {} },
+    "newsletter": { "type": "newsletter-panel", "settings": {} },
+    "footer": { "type": "site-footer", "settings": {} }
+  },
+  "order": ["announcement", "header", "hero", "trust_bar", "rings", "spotlight_one", "story", "earrings", "pendants", "spotlight_two", "ethos", "why_buy", "chains", "faq_lite", "newsletter", "footer"]
+}

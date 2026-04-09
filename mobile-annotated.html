@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Annotated Mobile Preview</title>
+  <link rel="stylesheet" href="assets/base.css">
+  <style>
+    .annot-wrap { position: relative; width: min(430px, 100%); margin: 0 auto; }
+    .note {
+      position: absolute; max-width: 180px; background: #171311; color: #fff; padding: 10px 12px;
+      border-radius: 12px; font: 12px/1.35 Arial, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    }
+    .note strong { display: block; margin-bottom: 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #d9c4af; }
+    .arrow { position: absolute; height: 2px; background: #171311; transform-origin: left center; }
+    .arrow::after {
+      content: ''; position: absolute; right: -6px; top: -4px; width: 0; height: 0;
+      border-left: 8px solid #171311; border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+    }
+    .n1 { top: 505px; left: 220px; }
+    .a1 { top: 560px; left: 203px; width: 88px; transform: rotate(-28deg); }
+    .n2 { top: 910px; left: 210px; }
+    .a2 { top: 972px; left: 188px; width: 120px; transform: rotate(-16deg); }
+    .n3 { top: 1200px; left: 215px; }
+    .a3 { top: 1258px; left: 195px; width: 108px; transform: rotate(-18deg); }
+    .n4 { top: 1500px; left: 206px; }
+    .a4 { top: 1557px; left: 196px; width: 108px; transform: rotate(-12deg); }
+    @media (max-width: 430px) {
+      .note { max-width: 150px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="annot-wrap">
+    <iframe src="product-preview.html" style="width:100%;height:1800px;border:0;background:#f6f0e8"></iframe>
+    <div class="note n1"><strong>Changed</strong>Clear trust chips under the intro so the buyer gets local-made, made-to-order and shipping reassurance fast.</div>
+    <div class="arrow a1"></div>
+    <div class="note n2"><strong>Changed</strong>Bigger, cleaner mobile CTA with the size/material choices directly above it. Less hunting, less hesitation.</div>
+    <div class="arrow a2"></div>
+    <div class="note n3"><strong>Changed</strong>Reassurance cards added near the buy action: lead time, packaging and shipping. This is conversion glue.</div>
+    <div class="arrow a3"></div>
+    <div class="note n4"><strong>Changed</strong>FAQ brought lower on the page to answer the last nervous questions before bounce or checkout.</div>
+    <div class="arrow a4"></div>
+  </div>
+</body>
+</html>

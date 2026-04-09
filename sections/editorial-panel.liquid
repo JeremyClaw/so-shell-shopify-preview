@@ -1,0 +1,19 @@
+<section class="ss-editorial page-width">
+  <p class="ss-eyebrow">{{ section.settings.eyebrow }}</p>
+  <h2>{{ section.settings.title }}</h2>
+  <p class="ss-body">{{ section.settings.body }}</p>
+  <a href="{{ section.settings.button_link }}" class="ss-button">{{ section.settings.button_label }}</a>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial panel",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "OUR STORY" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Editorial title" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Editorial copy" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "READ" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ]
+}
+{% endschema %}

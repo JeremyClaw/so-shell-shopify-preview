@@ -1,0 +1,28 @@
+<section class="ss-why-buy page-width">
+  <div class="ss-why-buy__intro">
+    <p class="ss-eyebrow">WHY SO.SHELL</p>
+    <h2>{{ section.settings.title }}</h2>
+    <p class="ss-body">{{ section.settings.body }}</p>
+  </div>
+  <div class="ss-why-buy__grid">
+    <article><h3>{{ section.settings.card_1_title }}</h3><p>{{ section.settings.card_1_text }}</p></article>
+    <article><h3>{{ section.settings.card_2_title }}</h3><p>{{ section.settings.card_2_text }}</p></article>
+    <article><h3>{{ section.settings.card_3_title }}</h3><p>{{ section.settings.card_3_text }}</p></article>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why buy",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Jewellery with a pulse, not factory polish" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Keep the So Shell soul, but remove the hesitation. This section gives buyers clearer reasons to trust the purchase without turning the brand into a shouty sales machine." },
+    { "type": "text", "id": "card_1_title", "label": "Card 1 title", "default": "Distinct by design" },
+    { "type": "text", "id": "card_1_text", "label": "Card 1 text", "default": "Organic forms inspired by earth, sea and Cape Town's natural edges." },
+    { "type": "text", "id": "card_2_title", "label": "Card 2 title", "default": "Made locally" },
+    { "type": "text", "id": "card_2_text", "label": "Card 2 text", "default": "Crafted in Cape Town with locally sourced materials wherever possible." },
+    { "type": "text", "id": "card_3_title", "label": "Card 3 title", "default": "Made to last" },
+    { "type": "text", "id": "card_3_text", "label": "Card 3 text", "default": "Timeless pieces designed to be worn often, kept long, and gifted well." }
+  ]
+}
+{% endschema %}
